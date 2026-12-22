@@ -1,0 +1,66 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+
+# Environments
+.env
+.env.local
+.venv
+env/
+venv/
+ENV/
+
+# Data & Indexes (Must not commit raw dataset or vector indexes)
+data/
+raw_data/
+processed_data/
+vector_store/
+indexes/
+*.faiss
+*.pkl
+*.npy
+benchmark_results.json
+
+# Audio temporary files
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.webm
+tmp/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

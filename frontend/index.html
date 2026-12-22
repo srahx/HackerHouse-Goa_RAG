@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice RAG — Hacker House Goa 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <h1>Voice-Enabled RAG</h1>
+          <p class="subtitle">Hacker House Goa 2026 • MSMARCO-XI Knowledge Base</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-tech">Dense + BM25 + RRF</span>
+        <span class="badge badge-tech">Sarvam STT</span>
+        <span class="badge badge-target">&lt; 200ms Target</span>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-content">
+      <!-- Input Panel -->
+      <section class="panel input-panel">
+        <h2 class="panel-title">Voice & Text Input</h2>
+        
+        <div class="voice-controls">
+          <button id="micBtn" class="mic-button">
+            <span class="mic-icon">🎙️</span>
+            <span class="mic-text">Hold or Click to Speak</span>
+          </button>
+          <div id="recordingStatus" class="recording-status hidden">
+            <span class="recording-dot"></span> Recording audio...
+          </div>
+        </div>
+
+        <div class="divider"><span>OR</span></div>
+
+        <form id="textForm" class="text-form">
+          <div class="input-group">
+            <input type="text" id="queryInput" placeholder="Ask a question about RAG, STT, MSMARCO, or AI4Bharat..." required />
+            <button type="submit" id="sendBtn" class="send-button">Query RAG ➔</button>
+          </div>
+        </form>
+
+        <div class="sample-queries">
+          <p class="sample-title">Quick Try Queries:</p>
+          <div class="query-chips">
+            <button class="chip" onclick="fillQuery('What is Retrieval-Augmented Generation?')">What is RAG?</button>
+            <button class="chip" onclick="fillQuery('How does Reciprocal Rank Fusion work?')">How does RRF work?</button>
+            <button class="chip" onclick="fillQuery('What is Sarvam STT?')">What is Sarvam STT?</button>
+            <button class="chip" onclick="fillQuery('What is the best football team in the world?')">Off-Topic Test</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pipeline Visualization Panel -->
+      <section class="panel pipeline-panel">
+        <h2 class="panel-title">Real-Time Pipeline Flow</h2>
+        <div class="pipeline-stepper">
+          <div class="step" id="step-stt">
+            <div class="step-icon">🎙️</div>
+            <div class="step-name">1. Sarvam STT</div>
+          </div>
+          <div class="step-arrow">➔</div>
+          <div class="step" id="step-router">
+            <div class="step-icon">🎯</div>
+            <div class="step-name">2. Query Router</div>
+          </div>
+          <div class="step-arrow">➔</div>
+          <div class="step" id="step-retrieval">
+            <div class="step-icon">🔍</div>
+            <div class="step-name">3. Dense+BM25</div>
+          </div>
+          <div class="step-arrow">➔</div>
+          <div class="step" id="step-rerank">
+            <div class="step-icon">⚡</div>
+            <div class="step-name">4. RRF & Rerank</div>
+          </div>
+          <div class="step-arrow">➔</div>
+          <div class="step" id="step-generation">
+            <div class="step-icon">🤖</div>
+            <div class="step-name">5. Grounded LLM</div>
+          </div>
+          <div class="step-arrow">➔</div>
+          <div class="step" id="step-guardrail">
+            <div class="step-icon">🛡️</div>
+            <div class="step-name">6. Guardrail Check</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Output Results Panel -->
+      <section class="panel results-panel">
+        <div class="results-header">
+          <h2 class="panel-title">Response & Evidence</h2>
+          <div id="guardrailBadge" class="guardrail-badge hidden">STATUS</div>
+        </div>
+
+        <div id="transcriptionBox" class="transcription-box hidden">
+          <span class="box-label">Speech Transcription:</span>
+          <p id="transcriptionText"></p>
+        </div>
+
+        <div class="answer-box">
+          <span class="box-label">Grounded Answer:</span>
+          <p id="answerText" class="placeholder-text">Submit a query or audio recording to generate grounded response...</p>
+        </div>
+
+        <!-- Latency Breakdown Grid -->
+        <div class="latency-grid">
+          <div class="latency-card">
+            <span class="card-label">STT Latency</span>
+            <span class="card-value" id="lat-stt">0.0 ms</span>
+          </div>
+          <div class="latency-card">
+            <span class="card-label">Retrieval & RRF</span>
+            <span class="card-value" id="lat-retrieval">0.0 ms</span>
+          </div>
+          <div class="latency-card">
+            <span class="card-label">Generation</span>
+            <span class="card-value" id="lat-generation">0.0 ms</span>
+          </div>
+          <div class="latency-card highlight">
+            <span class="card-label">Total Latency</span>
+            <span class="card-value" id="lat-total">0.0 ms</span>
+          </div>
+        </div>
+
+        <!-- Sources & Citations -->
+        <div class="sources-section">
+          <h3 class="sources-title">Retrieved Sources & Citations</h3>
+          <div id="sourcesContainer" class="sources-list">
+            <p class="empty-sources">No citations retrieved yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
