@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ⚡ Production Voice-Enabled RAG — Hacker House Goa 2026
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -122,3 +123,6 @@ docker compose up --build
 
 ## 📄 License
 MIT License. Built for Hacker House Goa 2026.
+=======
+# HackerHouse-Goa_RAG
+>>>>>>> 4be8945b42d73d2befb41843a271c71d108d9ef3
